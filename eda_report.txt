@@ -1,0 +1,158 @@
+======================================================================
+CODEALPHA DATA ANALYTICS - EXPLORATORY DATA ANALYSIS
+Dataset: Titanic Passenger Data
+======================================================================
+
+--- 1. DATASET SHAPE ---
+Rows: 891, Columns: 15
+
+--- 2. COLUMN DATA TYPES ---
+survived         int64
+pclass           int64
+sex                str
+age            float64
+sibsp            int64
+parch            int64
+fare           float64
+embarked           str
+class              str
+who                str
+adult_male        bool
+deck               str
+embark_town        str
+alive              str
+alone             bool
+
+--- 3. FIRST 5 ROWS ---
+   survived  pclass     sex   age  sibsp  parch     fare embarked  class    who  adult_male deck  embark_town alive  alone
+0         0       3    male  22.0      1      0   7.2500        S  Third    man        True  NaN  Southampton    no  False
+1         1       1  female  38.0      1      0  71.2833        C  First  woman       False    C    Cherbourg   yes  False
+2         1       3  female  26.0      0      0   7.9250        S  Third  woman       False  NaN  Southampton   yes   True
+3         1       1  female  35.0      1      0  53.1000        S  First  woman       False    C  Southampton   yes  False
+4         0       3    male  35.0      0      0   8.0500        S  Third    man        True  NaN  Southampton    no   True
+
+--- 4. MISSING VALUES PER COLUMN ---
+             Missing Count  Missing %
+deck                   688      77.22
+age                    177      19.87
+embarked                 2       0.22
+embark_town              2       0.22
+
+--- 5. NUMERICAL SUMMARY STATISTICS ---
+         survived      pclass         age       sibsp       parch        fare
+count  891.000000  891.000000  714.000000  891.000000  891.000000  891.000000
+mean     0.383838    2.308642   29.699118    0.523008    0.381594   32.204208
+std      0.486592    0.836071   14.526497    1.102743    0.806057   49.693429
+min      0.000000    1.000000    0.420000    0.000000    0.000000    0.000000
+25%      0.000000    2.000000   20.125000    0.000000    0.000000    7.910400
+50%      0.000000    3.000000   28.000000    0.000000    0.000000   14.454200
+75%      1.000000    3.000000   38.000000    1.000000    0.000000   31.000000
+max      1.000000    3.000000   80.000000    8.000000    6.000000  512.329200
+
+--- 6. CATEGORICAL COLUMN SUMMARY ---
+
+sex - value counts:
+sex
+male      577
+female    314
+
+embarked - value counts:
+embarked
+S      644
+C      168
+Q       77
+NaN      2
+
+class - value counts:
+class
+Third     491
+First     216
+Second    184
+
+who - value counts:
+who
+man      537
+woman    271
+child     83
+
+adult_male - value counts:
+adult_male
+True     537
+False    354
+
+deck - value counts:
+deck
+NaN    688
+C       59
+B       47
+D       33
+E       32
+A       15
+F       13
+G        4
+
+embark_town - value counts:
+embark_town
+Southampton    644
+Cherbourg      168
+Queenstown      77
+NaN              2
+
+alive - value counts:
+alive
+no     549
+yes    342
+
+alone - value counts:
+alone
+True     537
+False    354
+
+--- 7. OUTLIER DETECTION (IQR METHOD) ---
+age: 11 outliers detected (bounds: -6.69 to 64.81)
+fare: 116 outliers detected (bounds: -26.72 to 65.63)
+
+--- 8. SURVIVAL RATE BY KEY FACTORS ---
+
+Survival rate by Sex:
+sex
+female    0.742
+male      0.189
+
+Survival rate by Passenger Class:
+pclass
+1    0.630
+2    0.473
+3    0.242
+
+Survival rate by Embarkation Town:
+embark_town
+Cherbourg      0.554
+Queenstown     0.390
+Southampton    0.337
+
+Survival rate by Family Status (alone vs not alone):
+alone
+False    0.506
+True     0.304
+
+Overall Survival Rate:
+0.384
+
+Correlation between Age, Fare, Pclass and Survival:
+survived    1.000
+fare        0.257
+parch       0.082
+sibsp      -0.035
+age        -0.077
+pclass     -0.338
+
+======================================================================
+KEY INSIGHTS
+======================================================================
+1. Women had a much higher survival rate (74.2%) than men (18.9%).
+2. First-class passengers survived at 63.0% vs only 24.2% for third class.
+3. 'Age' has 177 missing values (19.87%) - needs imputation before modeling.
+4. 'Deck' has 688 missing values (77.22%) - too sparse to be reliably useful.
+5. Fare shows significant right-skew with outliers among first-class passengers.
+6. Passengers traveling alone had a different survival pattern than those with family aboard.
